@@ -1,0 +1,54 @@
+name: Minecraft Server Runner
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Adjust cron for staggered runs if using multiple repos
+    - cron: "0 0,6,12,18 * * *"
+
+jobs:
+  run-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout central repository
+        uses: actions/checkout@v4
+        with:
+          repository: InfamousArham/Neon_FFA_Central  # Replace with your central repo
+          path: central_repository
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Install Cloudflare Tunnel
+        run: |
+          curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+            -o /usr/local/bin/cloudflared
+          chmod +x /usr/local/bin/cloudflared
+
+      - name: Start Cloudflare Tunnel
+        run: |
+          nohup cloudflared tunnel --no-autoupdate run --token "${{ secrets.CF_TUNNEL_TOKEN }}" > tunnel.log 2>&1 &
+
+      - name: Start Minecraft Server in background
+        working-directory: central_repository/server
+        run: |
+          if [ ! -f server.jar ]; then
+            echo "server.jar not found in central_repository! Please add it."
+            exit 1
+          fi
+          nohup java -jar server.jar nogui > server.log 2>&1 &
+          echo $! > ../server.pid
+
+      - name: Keep server running for 5h50m
+        run: sleep 21000   # 5 hours 50 minutes = 350 minutes
+
+      - name: Stop Minecraft Server
+        run: |
+          if [ -f server.pid ]; then
+            kill -SIGTERM $(cat server.pid) || true
+            sleep 20
+          fi
