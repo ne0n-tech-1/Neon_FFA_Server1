@@ -14,7 +14,7 @@ jobs:
       - name: Checkout central repository
         uses: actions/checkout@v4
         with:
-          repository: InfamousArham/Neon_PVP_Central
+          repository: InfamousArham/Neon_FFA_Central
           path: mc-server-repo
 
       - name: Set up Java
