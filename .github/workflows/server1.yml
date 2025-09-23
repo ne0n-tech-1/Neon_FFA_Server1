@@ -22,6 +22,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           
-      - name: Start Minecraft server and keep it running
+      - name: Start Minecraft server and stream console output
         run: |
+          cd server
           java -jar server.jar nogui
