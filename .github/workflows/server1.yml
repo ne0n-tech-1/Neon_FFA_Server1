@@ -22,7 +22,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
+      
       - name: Download Cloudflare Tunnel Client
         run: |
           curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o cloudflared
@@ -32,13 +32,10 @@ jobs:
         env:
           CLOUDFLARED_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
         run: |
+          # Start the Minecraft server from its directory
           cd mc-server-repo/server
-
-          # Start the Minecraft server in the background
           java -jar server.jar nogui &
 
-          # Navigate back to the main directory to run the tunnel
-          cd ..
-
-          # Start the Cloudflare Tunnel and keep it running in the foreground
-          ./cloudflared tunnel --no-autoupdate run --token "${{ secrets.CF_TUNNEL_TOKEN }}"
+          # Start the Cloudflare Tunnel using the absolute path from the root
+          # The variable GITHUB_WORKSPACE points to the root of the repository.
+          ${{ github.workspace }}/cloudflared tunnel --no-autoupdate run --token "${{ secrets.CF_TUNNEL_TOKEN }}"
