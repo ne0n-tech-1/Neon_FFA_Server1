@@ -32,7 +32,7 @@ jobs:
         env:
           CLOUDFLARED_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
         run: |
-          cd mc-server-repo/server
+          cd Neon_FFA_Central/server
 
           # Start the Minecraft server in the background
           java -jar server.jar nogui &
