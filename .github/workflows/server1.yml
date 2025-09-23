@@ -24,5 +24,4 @@ jobs:
           
       - name: Start Minecraft server and stream console output
         run: |
-          cd server
           java -jar server.jar nogui
