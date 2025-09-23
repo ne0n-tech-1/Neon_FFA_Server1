@@ -14,7 +14,7 @@ jobs:
       - name: Checkout central repository
         uses: actions/checkout@v4
         with:
-          repository: InfamousArham/Neon_FFA_Central
+          repository: InfamousArham/Neon_PVP_Central
           path: mc-server-repo
 
       - name: Set up Java
@@ -33,7 +33,7 @@ jobs:
           CLOUDFLARED_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
         run: |
           # Start the Minecraft server from its directory
-          cd mc-server-repo/server
+          cd mc-server-repo
           java -jar server.jar nogui &
 
           # Start the Cloudflare Tunnel using the absolute path from the root
