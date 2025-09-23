@@ -32,7 +32,7 @@ jobs:
         env:
           CLOUDFLARED_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
         run: |
-          cd Neon_FFA_Central/server
+          cd mc-server-repo/server
 
           # Start the Minecraft server in the background
           java -jar server.jar nogui &
@@ -41,4 +41,4 @@ jobs:
           cd ..
 
           # Start the Cloudflare Tunnel and keep it running in the foreground
-          ../cloudflared tunnel --no-autoupdate run --token "${{ secrets.CF_TUNNEL_TOKEN }}"
+          ./cloudflared tunnel --no-autoupdate run --token "${{ secrets.CF_TUNNEL_TOKEN }}"
